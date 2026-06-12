@@ -1,1 +1,1 @@
-ALTER TABLE "Product" DROP COLUMN "warranty";
+-- No-op for fresh installs: the initial migration no longer creates Product.warranty.

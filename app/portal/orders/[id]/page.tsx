@@ -35,7 +35,7 @@ export default async function OrderDetailPage({ params, searchParams }: { params
           </div>
           <div className="card">
             <h3>Manual PayPal Instructions</h3>
-            <p>Send <strong>{dollars(order.totalAmount)}</strong> to <strong>{process.env.PAYPAL_PAYMENT_EMAIL || "billing@trustshieldssl.example"}</strong>. Include order number <strong>{order.orderNumber}</strong> in the PayPal note.</p>
+            <p>Send <strong>{dollars(order.totalAmount)}</strong> to <strong>{process.env.PAYPAL_PAYMENT_EMAIL || "billing@shieldxssl.com"}</strong>. Include order number <strong>{order.orderNumber}</strong> in the PayPal note.</p>
           </div>
         </div>
       </section>

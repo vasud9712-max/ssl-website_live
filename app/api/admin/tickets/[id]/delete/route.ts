@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { deleteTicketAttachmentFiles } from "@/lib/ticketAttachments";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const admin = await requireAdmin();
@@ -10,7 +11,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     include: { replies: true }
   });
 
-  if (!ticket) return NextResponse.redirect(new URL("/admin/tickets", request.url));
+  if (!ticket) return NextResponse.redirect(absoluteUrl("/admin/tickets"));
 
   await deleteTicketAttachmentFiles([
     ticket.attachments,
@@ -24,5 +25,5 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     prisma.activityLog.create({ data: { userId: admin.id, action: "deleted ticket", entity: "ticket", entityId: ticket.id } })
   ]);
 
-  return NextResponse.redirect(new URL("/admin/tickets", request.url));
+  return NextResponse.redirect(absoluteUrl("/admin/tickets"));
 }

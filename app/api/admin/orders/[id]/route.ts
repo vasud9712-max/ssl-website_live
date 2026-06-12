@@ -4,12 +4,13 @@ import { prisma } from "@/lib/db";
 import { encodeList, linesToArray } from "@/lib/orders";
 import { adminOrderUpdateSchema } from "@/lib/validators";
 import { sendTemplateEmail } from "@/lib/mail";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const admin = await requireAdmin();
   const data = Object.fromEntries((await request.formData()).entries());
   const parsed = adminOrderUpdateSchema.safeParse(data);
-  if (!parsed.success) return NextResponse.redirect(new URL(`/admin/orders/${params.id}`, request.url));
+  if (!parsed.success) return NextResponse.redirect(absoluteUrl(`/admin/orders/${params.id}`));
 
   const existing = await prisma.order.findUniqueOrThrow({ where: { id: params.id }, include: { user: true } });
   const paidAt = parsed.data.status === "PAYMENT_RECEIVED" && !existing.paidAt ? new Date() : existing.paidAt;
@@ -51,5 +52,5 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   if (parsed.data.status === "AWAITING_VALIDATION") await sendTemplateEmail("validation_required", existing.user.email, { primaryDomain: existing.primaryDomain, validationMethod: existing.validationMethod });
   if (parsed.data.status === "ISSUED") await sendTemplateEmail("ssl_issued", existing.user.email, { primaryDomain: existing.primaryDomain });
 
-  return NextResponse.redirect(new URL(`/admin/orders/${params.id}`, request.url));
+  return NextResponse.redirect(absoluteUrl(`/admin/orders/${params.id}`));
 }

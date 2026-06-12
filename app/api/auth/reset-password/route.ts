@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest) {
   const form = await request.formData();
@@ -58,5 +59,5 @@ export async function POST(request: NextRequest) {
     }
   });
 
-  return NextResponse.redirect(new URL("/login?error=Reset request recorded. Admin support will review it shortly.", request.url));
+  return NextResponse.redirect(absoluteUrl("/login?error=Reset request recorded. Admin support will review it shortly."));
 }

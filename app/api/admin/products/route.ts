@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { encodeData, encodeList, linesToArray } from "@/lib/orders";
 import { productSchema } from "@/lib/validators";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest) {
   const admin = await requireAdmin();
@@ -31,5 +32,5 @@ export async function POST(request: NextRequest) {
     });
     await prisma.activityLog.create({ data: { userId: admin.id, action: "created product", entity: "product", entityId: product.id } });
   }
-  return NextResponse.redirect(new URL("/admin/products", request.url));
+  return NextResponse.redirect(absoluteUrl("/admin/products"));
 }

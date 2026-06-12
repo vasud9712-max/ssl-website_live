@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { prisma } from "@/lib/db";
 import { contactMessageSchema } from "@/lib/validators";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest) {
-  const redirectUrl = new URL("/contact-us", request.nextUrl.origin);
+  const redirectUrl = absoluteUrl("/contact-us");
   const form = await request.formData();
   const parsed = contactMessageSchema.safeParse(Object.fromEntries(form.entries()));
 

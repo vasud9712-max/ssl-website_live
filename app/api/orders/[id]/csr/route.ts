@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const user = await requireUser();
   const form = await request.formData();
   const csr = String(form.get("csr") || "").trim();
   if (!csr || !csr.includes("BEGIN CERTIFICATE REQUEST")) {
-    return NextResponse.redirect(new URL(`/portal/orders/${params.id}?error=Enter a valid CSR block.`, request.url));
+    return NextResponse.redirect(absoluteUrl(`/portal/orders/${params.id}?error=Enter a valid CSR block.`));
   }
 
   const order = await prisma.order.findFirst({ where: { id: params.id, userId: user.id } });
@@ -21,5 +22,5 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     }
   });
   await prisma.activityLog.create({ data: { userId: user.id, action: "submitted CSR", entity: "order", entityId: order.id } });
-  return NextResponse.redirect(new URL(`/portal/orders/${params.id}`, request.url));
+  return NextResponse.redirect(absoluteUrl(`/portal/orders/${params.id}`));
 }

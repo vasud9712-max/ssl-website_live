@@ -13,7 +13,7 @@ export function SiteFooter() {
         <div className="footer-brand-panel">
           <a className="brand" href={routes.home}><span className="brand-mark"><ShieldCheck size={22} /></span>ShieldxSSL</a>
           <p>Protecting websites with affordable RapidSSL certificates, guided ordering, customer support, and clear certificate status tracking.</p>
-          <a className="footer-contact" href={routes.contactUs}><Mail size={16} /> support@shieldxssl.example</a>
+          <a className="footer-contact" href={routes.contactUs}><Mail size={16} /> support@shieldxssl.com</a>
         </div>
         <nav aria-label="Footer products">
           <strong>Products</strong>

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createSession, getSession, hashPassword, sessionRole, verifyPassword } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { calculateOrderTotal, encodeList, linesToArray, nextOrderNumber } from "@/lib/orders";
-import { orderUrl } from "@/lib/seo";
+import { absoluteUrl, orderUrl } from "@/lib/seo";
 import { orderSchema } from "@/lib/validators";
 import { sendTemplateEmail } from "@/lib/mail";
 
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   const accountName = String(form.get("accountName") || "");
   const accountEmail = String(form.get("accountEmail") || contactEmail);
   const accountPassword = String(form.get("accountPassword") || "");
-  const redirectWithError = (message: string) => NextResponse.redirect(new URL(`${orderUrl()}?error=${encodeURIComponent(message)}`, request.url));
+  const redirectWithError = (message: string) => NextResponse.redirect(absoluteUrl(`${orderUrl()}?error=${encodeURIComponent(message)}`));
 
   if (!parsed.success) {
     await prisma.activityLog.create({
@@ -76,7 +76,7 @@ export async function POST(request: NextRequest) {
     orderBy: { createdAt: "desc" }
   });
   if (existingOrder) {
-    return NextResponse.redirect(new URL(`/portal/orders/${existingOrder.id}`, request.url));
+    return NextResponse.redirect(absoluteUrl(`/portal/orders/${existingOrder.id}`));
   }
 
   const order = await prisma.order.create({
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
   await prisma.activityLog.create({ data: { userId: user.id, action: "created SSL order", entity: "order", entityId: order.id } });
   await sendTemplateEmail("order_created", user.email, {
     orderNumber: order.orderNumber,
-    paypalEmail: process.env.PAYPAL_PAYMENT_EMAIL || "billing@trustshieldssl.example"
+    paypalEmail: process.env.PAYPAL_PAYMENT_EMAIL || "billing@shieldxssl.com"
   });
-  return NextResponse.redirect(new URL(`/portal/orders/${order.id}`, request.url));
+  return NextResponse.redirect(absoluteUrl(`/portal/orders/${order.id}`));
 }

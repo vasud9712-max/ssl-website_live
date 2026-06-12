@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { ticketReplySchema } from "@/lib/validators";
 import { encodeTicketAttachments, saveTicketAttachments } from "@/lib/ticketAttachments";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const user = await requireUser();
@@ -30,5 +31,5 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     });
     await prisma.ticket.update({ where: { id: params.id }, data: { status: user.role === "ADMIN" ? "WAITING_CUSTOMER" : "WAITING_ADMIN" } });
   }
-  return NextResponse.redirect(new URL(user.role === "ADMIN" ? `/admin/tickets/${params.id}` : `/portal/tickets/${params.id}`, request.url));
+  return NextResponse.redirect(absoluteUrl(user.role === "ADMIN" ? `/admin/tickets/${params.id}` : `/portal/tickets/${params.id}`));
 }

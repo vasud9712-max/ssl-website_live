@@ -9,7 +9,7 @@ export const metadata = seoMetadata({
 });
 
 const contactMethods = [
-  [Mail, "Email support", "support@shieldxssl.example", "For ordering, validation, and renewal questions."],
+  [Mail, "Email support", "support@shieldxssl.com", "For ordering, validation, and renewal questions."],
   [Phone, "Phone assistance", "+1 (555) 018-2048", "Available for urgent certificate and account support."],
   [MessageCircle, "Customer portal", "Open a support ticket", "Track replies, order status, CSR details, and reissues."]
 ];

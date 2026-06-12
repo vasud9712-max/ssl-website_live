@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, hashPassword } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { deleteTicketAttachmentFiles } from "@/lib/ticketAttachments";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const admin = await requireAdmin();
@@ -17,7 +18,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   });
 
   if (!customer || customer.role !== "CUSTOMER") {
-    return NextResponse.redirect(new URL("/admin/customers", request.url));
+    return NextResponse.redirect(absoluteUrl("/admin/customers"));
   }
 
   if (action === "delete") {
@@ -41,7 +42,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
       prisma.activityLog.create({ data: { userId: admin.id, action: "deleted customer account", entity: "user", entityId: customer.id } })
     ]);
 
-    return NextResponse.redirect(new URL("/admin/customers", request.url));
+    return NextResponse.redirect(absoluteUrl("/admin/customers"));
   }
 
   if (action === "account") {
@@ -57,11 +58,11 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
       await prisma.activityLog.create({ data: { userId: admin.id, action: "updated customer login details", entity: "user", entityId: customer.id } });
     }
 
-    return NextResponse.redirect(new URL(`/admin/customers/${customer.id}`, request.url));
+    return NextResponse.redirect(absoluteUrl(`/admin/customers/${customer.id}`));
   }
 
   const status = String(form.get("status")) === "SUSPENDED" ? "SUSPENDED" : "ACTIVE";
   await prisma.user.update({ where: { id: customer.id }, data: { status } });
   await prisma.activityLog.create({ data: { userId: admin.id, action: `customer ${status.toLowerCase()}`, entity: "user", entityId: customer.id } });
-  return NextResponse.redirect(new URL("/admin/customers", request.url));
+  return NextResponse.redirect(absoluteUrl("/admin/customers"));
 }

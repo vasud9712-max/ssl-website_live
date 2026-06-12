@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const user = await requireUser();
@@ -11,5 +12,5 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     data: { csr, status: "REISSUED" }
   });
   await prisma.activityLog.create({ data: { userId: user.id, action: "requested reissue", entity: "order", entityId: params.id } });
-  return NextResponse.redirect(new URL(`/portal/orders/${params.id}`, request.url));
+  return NextResponse.redirect(absoluteUrl(`/portal/orders/${params.id}`));
 }

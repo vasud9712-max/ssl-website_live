@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, hashPassword } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   const admin = await requireAdmin();
@@ -9,7 +10,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   const resetRequest = await prisma.passwordResetRequest.findUnique({ where: { id: params.id }, include: { user: true } });
 
   if (!resetRequest) {
-    return NextResponse.redirect(new URL("/admin/password-resets", request.url));
+    return NextResponse.redirect(absoluteUrl("/admin/password-resets"));
   }
 
   const user = resetRequest.user || await prisma.user.findUnique({ where: { email: resetRequest.email } });
@@ -52,5 +53,5 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     });
   }
 
-  return NextResponse.redirect(new URL("/admin/password-resets", request.url));
+  return NextResponse.redirect(absoluteUrl("/admin/password-resets"));
 }

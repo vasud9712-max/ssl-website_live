@@ -49,7 +49,7 @@ export default async function PortalPage() {
       </section>
       <section className="card">
         <h2 style={{ color: "var(--navy)", fontSize: 30 }}>Manual PayPal Payment</h2>
-        <p>New orders are created as Pending Payment. Send PayPal payment to <strong>{process.env.PAYPAL_PAYMENT_EMAIL || "billing@trustshieldssl.example"}</strong> and include your order number in the note.</p>
+        <p>New orders are created as Pending Payment. Send PayPal payment to <strong>{process.env.PAYPAL_PAYMENT_EMAIL || "billing@shieldxssl.com"}</strong> and include your order number in the note.</p>
       </section>
     </DashboardLayout>
   );

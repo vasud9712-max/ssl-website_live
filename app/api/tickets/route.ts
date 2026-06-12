@@ -3,10 +3,11 @@ import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { ticketSchema } from "@/lib/validators";
 import { encodeTicketAttachments, saveTicketAttachments } from "@/lib/ticketAttachments";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function POST(request: NextRequest) {
   const user = await requireUser();
-  const ticketListUrl = new URL("/portal/tickets", request.nextUrl.origin);
+  const ticketListUrl = absoluteUrl("/portal/tickets");
   const form = await request.formData();
   const data = Object.fromEntries(form.entries());
   const parsed = ticketSchema.safeParse(data);

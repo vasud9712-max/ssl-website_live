@@ -24,6 +24,10 @@ export function canonicalUrl(path = "/") {
   return new URL(path, siteUrl).toString();
 }
 
+export function absoluteUrl(path = "/") {
+  return new URL(path, siteUrl);
+}
+
 export function productUrl(slug: string) {
   return `${routes.sslCertificates}/${slug}`;
 }

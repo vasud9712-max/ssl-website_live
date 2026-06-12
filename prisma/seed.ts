@@ -113,11 +113,11 @@ async function main() {
   }
 
   const admin = await prisma.user.upsert({
-    where: { email: "admin@trustshieldssl.example" },
+    where: { email: "admin@shieldxssl.com" },
     update: {},
     create: {
       name: "ShieldxSSL Admin",
-      email: "admin@trustshieldssl.example",
+      email: "admin@shieldxssl.com",
       passwordHash: await bcrypt.hash("Admin123!ChangeMe", 12),
       role: "ADMIN",
       company: "ShieldxSSL"
